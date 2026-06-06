@@ -1,0 +1,52 @@
+{% extends '_layout.html' %}
+
+{% block title %}Облако слов{% endblock %}
+
+{% block header %}
+<h1 style="font-family: 'Bradley Hand', cursive; font-size: 28px; font-weight: bold;" class="nav shadow-md bg-blue-100 text-center">Облако слов в тексте</h1>
+<br>
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+    
+    {% if error %}
+        <div style="color: #dc3545; text-align: center; margin-bottom: 15px; font-weight: bold;">{{ error }}</div>
+    {% endif %}
+
+    <form action="/cloud" method="post" enctype="multipart/form-data">
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Выберите текстовый файл:</label>
+            <input type="file" name="file" required accept=".txt" style="width: 100%; padding: 8px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Режим предобработки текста:</label>
+            <select name="preprocess_mode" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+                <option value="basic" {% if preprocess_mode == 'basic' %}selected{% endif %}>Базовый (только очистка от мусора)</option>
+                <option value="stemming" {% if preprocess_mode == 'stemming' or not preprocess_mode %}selected{% endif %}>Стемминг (выделение основ слов)</option>
+                <option value="lemmatization" {% if preprocess_mode == 'lemmatization' %}selected{% endif %}>Лемматизация (полная нормализация)</option>
+            </select>
+        </div>
+
+        <button type="submit" style="font-family: 'Bradley Hand', cursive; font-size: 18px; width: 100%; padding: 10px; cursor: pointer;" class="nav shadow-md bg-blue-100 text-center">
+            Сгенерировать облако
+        </button>
+    </form>
+</div>
+
+{% if cloud_image %}
+<br>
+<div class="nav shadow-md bg-blue-100 text-center" style="margin-bottom: 20px;">
+    <h3>Результат визуализации:</h3>
+</div>
+
+<div style="text-align: center; padding: 10px;">
+    <img src="data:image/png;base64,{{ cloud_image }}" alt="Облако слов" style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); margin: 0 auto 30px auto;">
+</div>
+{% endif %}
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="/" class="btn btn-sm shadow-sm" style="font-family: 'Bradley Hand', cursive; font-size: 16px;">← На главную</a>
+</div>
+{% endblock %}
